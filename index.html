@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vender con IA — Taller presencial — COLMEN IA</title>
+<link rel="stylesheet" href="_plantilla/colors_and_type.css">
+<link rel="stylesheet" href="_plantilla/class-system.css">
+<script src="_plantilla/deck-stage.js"></script>
+<style>
+  :root{
+    --green:#12f280; --dark-green:#09562c; --blue:#0f3bfe;
+    --near-black:#151716; --white:#ffffff; --amber:#f5a623;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  section{ width:1920px; height:1080px; overflow:hidden; position:relative; }
+  .bg{ position:absolute; inset:0; background-size:cover; background-position:center; }
+  .scrim{ position:absolute; inset:0; }
+
+  .logo-stamp{ position:absolute; top:52px; right:60px; height:60px; z-index:10; }
+
+  .content{ position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:center; padding:100px 120px; z-index:5; }
+
+  .title-anta{ font-family:"Anta",sans-serif; font-size:80px; line-height:1.05; letter-spacing:0.02em; color:var(--white); }
+  .title-anta.dark{ color:var(--near-black); }
+  .label-tag{ font-family:"Poppins",sans-serif; font-weight:600; font-size:26px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--green); margin-bottom:20px; }
+  .label-tag.dark{ color:var(--dark-green); }
+  .body-text{ font-family:"Poppins",sans-serif; font-weight:400; font-size:34px; line-height:1.6; color:rgba(255,255,255,0.88); }
+  .body-text.dark{ color:rgba(21,23,22,0.78); }
+
+  .eyebrow-chip{ display:inline-flex; align-items:center; gap:12px; font-family:"Poppins",sans-serif;
+    font-weight:600; font-size:24px; letter-spacing:0.10em; text-transform:uppercase; color:var(--dark-green);
+    background:rgba(18,242,128,0.10); border:1.5px solid rgba(18,242,128,0.5); border-radius:999px; padding:12px 26px; }
+  .eyebrow-chip .dot{ width:12px; height:12px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 0 0 rgba(18,242,128,0.6); animation:chip-pulse 2s infinite; }
+  @keyframes chip-pulse{ 0%{box-shadow:0 0 0 0 rgba(18,242,128,0.55);} 70%{box-shadow:0 0 0 16px rgba(18,242,128,0);} 100%{box-shadow:0 0 0 0 rgba(18,242,128,0);} }
+
+  /* ══ 01 · PORTADA (hero reworked) ══ */
+  #sd1 .bg{ background-image:url("assets/cover.png"); background-size:auto 116%; background-position:center; }
+  #sd1 .scrim{ background:linear-gradient(90deg, rgba(8,12,10,0.96) 0%, rgba(8,12,10,0.86) 32%, rgba(8,12,10,0.28) 58%, rgba(8,12,10,0) 76%), linear-gradient(0deg, rgba(8,12,10,0.95) 0%, rgba(8,12,10,0) 14%); }
+  #sd1 .cover-text{ position:absolute; left:120px; top:50%; transform:translateY(-50%); width:1040px; z-index:6; }
+  #sd1 .eyebrow-chip{ color:#fff; background:rgba(18,242,128,0.12); border-color:rgba(18,242,128,0.55); margin-bottom:52px; }
+  #sd1 h1{ font-family:"Anta",sans-serif; font-size:150px; line-height:1.0; letter-spacing:0.01em; color:var(--white); }
+  #sd1 h1 .accent{ color:var(--green); }
+
+  /* ══ 01b · QUIÉNES SOMOS (duo verde/azul) ══ */
+  #sd1c .bg{ background-image:url("assets/bg-dark.jpg"); }
+  #sd1c .scrim{ background:
+     radial-gradient(circle at 26% 46%, rgba(18,242,128,0.13), transparent 46%),
+     radial-gradient(circle at 74% 46%, rgba(15,59,254,0.20), transparent 46%),
+     linear-gradient(0deg, rgba(8,12,10,0.62), rgba(8,12,10,0.62)); }
+  #sd1c .stage{ position:absolute; inset:0; padding:84px 120px 70px; display:flex; flex-direction:column; z-index:5; }
+  #sd1c .title-anta{ font-size:74px; }
+  #sd1c .title-anta .grad{ background:linear-gradient(90deg,#12f280,#4f8bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #sd1c .duo{ position:relative; flex:1; display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:44px; }
+  #sd1c .pcard{ position:relative; border-radius:26px; padding:54px 58px 48px; display:flex; flex-direction:column; background:rgba(255,255,255,0.04); backdrop-filter:blur(14px); overflow:hidden; }
+  #sd1c .pcard.g{ border:1.5px solid rgba(18,242,128,0.5); box-shadow:0 30px 90px rgba(18,242,128,0.12), inset 0 0 110px rgba(18,242,128,0.06); }
+  #sd1c .pcard.b{ border:1.5px solid rgba(79,139,255,0.55); box-shadow:0 30px 90px rgba(15,59,254,0.20), inset 0 0 110px rgba(15,59,254,0.09); }
+  #sd1c .glowbar{ position:absolute; top:0; left:0; right:0; height:6px; }
+  #sd1c .g .glowbar{ background:linear-gradient(90deg,#09562c,#12f280); box-shadow:0 0 26px rgba(18,242,128,0.6); }
+  #sd1c .b .glowbar{ background:linear-gradient(90deg,#0f3bfe,#4f8bff); box-shadow:0 0 26px rgba(15,59,254,0.6); }
+  #sd1c .pchip{ display:inline-flex; align-items:center; gap:12px; width:fit-content; font-family:"Poppins",sans-serif; font-weight:600; font-size:22px; letter-spacing:0.12em; text-transform:uppercase; border-radius:999px; padding:11px 24px; }
+  #sd1c .g .pchip{ color:var(--green); background:rgba(18,242,128,0.10); border:1.5px solid rgba(18,242,128,0.5); }
+  #sd1c .b .pchip{ color:#7ea6ff; background:rgba(15,59,254,0.14); border:1.5px solid rgba(79,139,255,0.55); }
+  #sd1c .pchip .dot{ width:11px; height:11px; border-radius:50%; }
+  #sd1c .g .pchip .dot{ background:var(--green); box-shadow:0 0 14px rgba(18,242,128,0.9); }
+  #sd1c .b .pchip .dot{ background:#4f8bff; box-shadow:0 0 14px rgba(79,139,255,0.9); }
+  #sd1c .pname{ font-family:"Anta",sans-serif; font-size:68px; line-height:1.05; color:#fff; margin-top:34px; }
+  #sd1c .prole{ font-family:"Tilt Neon",sans-serif; font-size:33px; color:rgba(255,255,255,0.62); margin-top:14px; }
+  #sd1c .pfound{ margin-top:auto; padding-top:34px; border-top:1px solid rgba(255,255,255,0.12); }
+  #sd1c .flabel{ font-family:"Poppins",sans-serif; font-weight:600; font-size:20px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:10px; }
+  #sd1c .fcompany{ font-family:"Anta",sans-serif; font-size:64px; line-height:1; }
+  #sd1c .g .fcompany{ color:var(--green); text-shadow:0 0 42px rgba(18,242,128,0.5); }
+  #sd1c .b .fcompany{ color:#5e93ff; text-shadow:0 0 42px rgba(79,139,255,0.55); }
+  #sd1c .plus{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:112px; height:112px; border-radius:50%;
+     background:#0b110d; border:2px solid rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:center; z-index:6;
+     box-shadow:0 0 0 14px rgba(11,17,13,0.55), 0 24px 70px rgba(0,0,0,0.6); }
+  #sd1c .plus span{ font-family:"Anta",sans-serif; font-size:58px; line-height:1; background:linear-gradient(135deg,#12f280,#4f8bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #sd1c .foot{ margin-top:38px; display:flex; align-items:center; justify-content:space-between; }
+  #sd1c .foot .tag{ font-family:"Poppins",sans-serif; font-size:26px; color:rgba(255,255,255,0.85); }
+  #sd1c .foot .tag b{ color:var(--green); font-weight:700; }
+  #sd1c .foot .tag b.bl{ color:#5e93ff; }
+  #sd1c .foot .apoya{ font-family:"Poppins",sans-serif; font-size:23px; color:rgba(255,255,255,0.5); letter-spacing:0.06em; }
+  #sd1c .foot .apoya strong{ color:rgba(255,255,255,0.85); font-weight:600; }
+
+  /* ══ DIVISORES (oscuro) ══ */
+  .divider .bg{ background-image:url("assets/divisor.png"); }
+  .divider .scrim{ background:linear-gradient(90deg, rgba(10,14,12,0.9) 0%, rgba(10,14,12,0.55) 55%, rgba(10,14,12,0.35) 100%); }
+  .divider .content{ justify-content:center; padding:100px 160px; }
+  .divider .section-label{ font-family:"Poppins",sans-serif; font-weight:600; font-size:28px; letter-spacing:0.18em;
+    text-transform:uppercase; color:rgba(18,242,128,0.85); margin-bottom:30px; display:flex; align-items:center; gap:16px; }
+  .divider .section-label .pulse{ width:14px; height:14px; border-radius:50%; background:var(--green); animation:chip-pulse 2s infinite; }
+  .divider h2{ font-family:"Anta",sans-serif; font-size:104px; color:var(--white); line-height:1.02; letter-spacing:0.02em; }
+  .divider h2 span{ color:var(--green); }
+  .divider .tagline{ font-family:"Tilt Neon",sans-serif; font-size:44px; color:rgba(255,255,255,0.62); margin-top:30px; }
+  .divider .kicker{ font-family:"Poppins",sans-serif; font-weight:600; font-size:24px; color:rgba(255,255,255,0.8);
+    background:rgba(18,242,128,0.1); border:1.5px solid rgba(18,242,128,0.35); border-radius:999px; padding:12px 26px; margin-top:40px; display:inline-block; width:fit-content; }
+
+  /* ══ 02 · RADAR 62.8% (fundamento) ══ */
+  #sd2 .bg{ background-image:url("assets/bg-light.jpg"); }
+  #sd2 .layout{ position:absolute; inset:0; display:grid; grid-template-columns:1fr 720px; gap:80px; padding:110px 100px 110px 120px; align-items:center; }
+  #sd2 .title-anta{ font-size:60px; }
+  #sd2 .chart-box{ border-radius:20px; overflow:hidden; box-shadow:0 12px 60px rgba(9,86,44,0.22); background:#fff; height:600px; }
+  #sd2 .chart-box img{ width:100%; height:100%; object-fit:contain; padding:16px; display:block; }
+  #sd2 .quote-card{ margin-top:34px; background:rgba(9,86,44,0.08); border-left:5px solid var(--green); border-radius:0 12px 12px 0; padding:32px 36px; }
+  #sd2 .quote-card p{ font-family:"Poppins",sans-serif; font-style:italic; font-size:31px; color:var(--near-black); line-height:1.55; }
+  #sd2 .quote-card p span{ color:var(--dark-green); font-weight:700; font-style:normal; }
+  #sd2 .source{ font-family:"Poppins",sans-serif; font-size:26px; color:rgba(21,23,22,0.5); margin-top:16px; letter-spacing:0.04em; }
+
+  /* ══ 03 · 1.7x McKINSEY (fundamento) ══ */
+  #sd3 .bg{ background-image:url("assets/bg-blue.jpg"); }
+  #sd3 .content{ align-items:center; text-align:center; padding:120px 220px; }
+  #sd3 .eyebrow-up{ font-family:"Poppins",sans-serif; font-weight:600; font-size:30px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(15,59,254,0.72); margin-bottom:26px; }
+  #sd3 .big-num{ font-family:"Anta",sans-serif; font-size:210px; color:var(--dark-green); line-height:1.0; }
+  #sd3 .big-num span{ color:var(--blue); }
+  #sd3 .quote-main{ font-family:"Poppins",sans-serif; font-weight:300; font-size:38px; line-height:1.6; color:var(--near-black); margin-top:20px; }
+  #sd3 .quote-main strong{ color:var(--dark-green); font-weight:700; }
+  #sd3 .source-row{ margin-top:46px; display:flex; align-items:center; gap:24px; justify-content:center; }
+  #sd3 .srow-line{ width:60px; height:3px; background:var(--dark-green); border-radius:2px; }
+  #sd3 .source-name{ font-family:"Anta",sans-serif; font-size:32px; color:var(--dark-green); letter-spacing:0.04em; }
+
+  /* ══ genérico claro ══ */
+  .lightbg .bg{ background-image:url("assets/bg-light.jpg"); }
+  .lightbg .stage{ position:absolute; inset:0; padding:84px 100px; display:flex; flex-direction:column; }
+
+  /* ══ 04 · CRONOGRAMA "LO QUE VAMOS A HACER" (4 estaciones) ══ */
+  #sd4 .met{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:42px; flex:1; }
+  #sd4 .mcard{ position:relative; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:22px; padding:40px 34px 32px; box-shadow:0 8px 30px rgba(9,40,24,0.06); display:flex; flex-direction:column; overflow:hidden; }
+  #sd4 .mcard.hot{ background:var(--near-black); border-color:rgba(18,242,128,0.45); }
+  #sd4 .mbar{ position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(135deg,#0f3bfe,#12f280); }
+  #sd4 .mbadge{ position:absolute; top:22px; right:22px; font-family:"Poppins",sans-serif; font-weight:700; font-size:16px; letter-spacing:0.14em; text-transform:uppercase; color:var(--near-black); background:var(--green); border-radius:999px; padding:8px 18px; box-shadow:0 0 26px rgba(18,242,128,0.5); }
+  #sd4 .mnum{ font-family:"Anta",sans-serif; font-size:64px; color:var(--dark-green); line-height:1; margin-bottom:16px; }
+  #sd4 .mcard.hot .mnum{ color:var(--green); }
+  #sd4 .mname{ font-family:"Anta",sans-serif; font-size:31px; color:var(--near-black); line-height:1.12; margin-bottom:14px; }
+  #sd4 .mcard.hot .mname{ color:#fff; }
+  #sd4 .mdesc{ font-family:"Poppins",sans-serif; font-size:22px; color:rgba(21,23,22,0.62); line-height:1.5; }
+  #sd4 .mcard.hot .mdesc{ color:rgba(255,255,255,0.72); }
+  #sd4 .mico{ flex:1; display:flex; align-items:center; }
+  #sd4 .mico svg{ width:88px; height:88px; stroke:var(--dark-green); stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; opacity:0.85; }
+  #sd4 .mcard.hot .mico svg{ stroke:var(--green); filter:drop-shadow(0 0 18px rgba(18,242,128,0.45)); }
+  #sd4 .mcat{ font-family:"Poppins",sans-serif; font-weight:700; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--dark-green); margin-top:20px; padding-top:16px; border-top:1px solid rgba(9,86,44,0.12); }
+  #sd4 .mcard.hot .mcat{ color:var(--green); border-top-color:rgba(18,242,128,0.25); }
+  #sd4 .soft{ margin-top:34px; display:flex; align-items:center; gap:18px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:26px 36px; }
+  #sd4 .soft b{ font-family:"Poppins",sans-serif; font-weight:800; font-size:19px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); }
+  #sd4 .soft span{ font-family:"Poppins",sans-serif; font-size:26px; color:rgba(255,255,255,0.9); }
+
+  /* ══ 06 · PROSPECCIÓN 360° (círculo grande, animado) ══ */
+  @keyframes sd4b-spin{ to{ transform:rotate(360deg); } }
+  @keyframes sd4b-comet{ to{ stroke-dashoffset:-2136; } }
+  @keyframes sd4b-breathe{ 0%,100%{ opacity:0.72; } 50%{ opacity:1; } }
+  @keyframes sd4b-breathe-s{ 0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:0.7; } 50%{ transform:translate(-50%,-50%) scale(1.06); opacity:1; } }
+  @keyframes sd4b-pulse{ 0%,100%{ transform:scale(1); opacity:0.3; } 50%{ transform:scale(1.16); opacity:0.55; } }
+  @keyframes sd4b-float{ 0%,100%{ transform:translate(-50%,-50%) translateY(0); } 50%{ transform:translate(-50%,-50%) translateY(-9px); } }
+
+  #sd4b .head{ position:absolute; top:74px; left:100px; z-index:6; }
+  #sd4b .aura{ position:absolute; left:960px; top:560px; width:940px; height:940px; transform:translate(-50%,-50%); border-radius:50%; z-index:0;
+     background:radial-gradient(closest-side, rgba(18,242,128,0.20), rgba(15,59,254,0.11) 52%, rgba(18,242,128,0) 78%); filter:blur(34px);
+     animation:sd4b-breathe-s 7s ease-in-out infinite; }
+  #sd4b svg.ring{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; z-index:1; }
+  #sd4b .spin{ transform-origin:960px 560px; animation:sd4b-spin 80s linear infinite; }
+  #sd4b .arcs{ filter:drop-shadow(0 8px 22px rgba(9,86,44,0.18)); }
+  #sd4b .comet{ filter:drop-shadow(0 0 9px rgba(18,242,128,0.95)); animation:sd4b-comet 4.6s linear infinite; }
+
+  #sd4b .hub{ position:absolute; left:960px; top:560px; transform:translate(-50%,-50%); width:300px; height:300px; border-radius:50%;
+     background:radial-gradient(circle at 50% 36%, #1e4130, #0a120d 74%); border:2px solid rgba(18,242,128,0.5);
+     box-shadow:0 0 0 12px rgba(18,242,128,0.05), 0 30px 80px rgba(9,40,24,0.40), inset 0 0 60px rgba(18,242,128,0.16);
+     display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:2; }
+  #sd4b .hub::before{ content:""; position:absolute; inset:-3px; border-radius:50%; box-shadow:0 0 70px rgba(18,242,128,0.4); animation:sd4b-breathe 7s ease-in-out infinite; }
+  #sd4b .hub .n{ font-family:"Anta",sans-serif; font-size:104px; color:var(--green); line-height:1; text-shadow:0 0 44px rgba(18,242,128,0.6); }
+  #sd4b .hub .t{ font-family:"Poppins",sans-serif; font-weight:500; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.72); margin-top:6px; line-height:1.35; }
+
+  #sd4b .disc{ position:absolute; width:150px; height:150px; border-radius:50%; transform:translate(-50%,-50%);
+     display:flex; align-items:center; justify-content:center; z-index:4; }
+  #sd4b .disc::after{ content:""; position:absolute; inset:-12px; border-radius:50%; z-index:-1; color:inherit;
+     background:radial-gradient(closest-side, currentColor, transparent 72%); animation:sd4b-pulse 3.6s ease-in-out infinite; }
+  #sd4b .disc svg{ width:66px; height:66px; stroke:#fff; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  #sd4b .disc .bdg{ position:absolute; top:-2px; right:-2px; width:48px; height:48px; border-radius:50%; background:#fff;
+     border:3px solid currentColor; display:flex; align-items:center; justify-content:center; font-family:"Anta",sans-serif; font-size:23px; z-index:2; }
+  #sd4b .d1{ left:960px; top:220px; background:linear-gradient(135deg,#0f3bfe,#4f8bff); box-shadow:0 18px 50px rgba(15,59,254,0.45); color:#0f3bfe; animation:sd4b-float 6s ease-in-out infinite; }
+  #sd4b .d2{ left:1254px; top:730px; background:linear-gradient(135deg,#0f9d6e,#12f280); box-shadow:0 18px 50px rgba(9,157,110,0.45); color:#0c7d57; animation:sd4b-float 6s ease-in-out infinite 1s; }
+  #sd4b .d3{ left:666px; top:730px; background:linear-gradient(135deg,#09562c,#12f280); box-shadow:0 18px 50px rgba(9,86,44,0.45); color:#0a5f31; animation:sd4b-float 6s ease-in-out infinite 2s; }
+
+  #sd4b .lab{ position:absolute; z-index:5; }
+  #sd4b .lab .lt{ font-family:"Anta",sans-serif; font-size:36px; color:var(--near-black); line-height:1.12; margin-bottom:8px; }
+  #sd4b .lab .ld{ font-family:"Poppins",sans-serif; font-size:24px; color:rgba(21,23,22,0.60); line-height:1.45; }
+  #sd4b .l1{ left:960px; top:54px; width:540px; transform:translateX(-50%); text-align:center; }
+  #sd4b .l2{ left:1352px; top:684px; width:450px; text-align:left; }
+  #sd4b .l3{ left:118px; top:684px; width:450px; text-align:right; }
+
+  /* ══ 08 · PROMPT DOC ══ */
+  #sd8 .pdoc{ margin-top:34px; flex:1; background:#fff; border:1.5px solid rgba(9,86,44,0.14); border-radius:24px; box-shadow:0 14px 50px rgba(9,40,24,0.10); overflow:hidden; display:flex; flex-direction:column; }
+  #sd8 .pdoc-head{ display:flex; align-items:center; gap:14px; padding:24px 40px; background:var(--near-black); }
+  #sd8 .pdoc-head .k{ font-family:"Poppins",sans-serif; font-weight:700; font-size:20px; letter-spacing:0.08em; text-transform:uppercase; color:var(--green); }
+  #sd8 .pdoc-head .chip{ margin-left:auto; font-family:"Poppins",sans-serif; font-size:19px; color:rgba(255,255,255,0.7); background:rgba(18,242,128,0.12); border:1px solid rgba(18,242,128,0.4); border-radius:999px; padding:7px 18px; }
+  #sd8 .pdoc-body{ padding:40px 48px; display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; flex:1; align-content:center; }
+  #sd8 .pf{ }
+  #sd8 .pf .lbl{ font-family:"Poppins",sans-serif; font-weight:700; font-size:19px; letter-spacing:0.12em; text-transform:uppercase; color:var(--dark-green); margin-bottom:10px; }
+  #sd8 .pf .val{ font-family:"Poppins",sans-serif; font-size:27px; color:rgba(21,23,22,0.8); line-height:1.5; }
+  #sd8 .pf .val b{ color:var(--near-black); }
+  #sd8 .pf.dashed .val{ border:2px dashed rgba(9,86,44,0.35); border-radius:12px; padding:14px 18px; color:rgba(21,23,22,0.55); font-style:italic; }
+
+  /* ══ ANATOMÍA + TOKENS (copiadas de comatel/clase3) ══ */
+  @keyframes dashflow { to { stroke-dashoffset:-336; } }
+  .load-row { display:grid; grid-template-columns:290px 1fr 300px; align-items:center; gap:28px; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:18px; padding:26px 34px; box-shadow:0 6px 24px rgba(9,40,24,0.05); margin-bottom:20px; }
+  .load-name { display:flex; align-items:center; gap:16px; font-family:"Anta",sans-serif; font-size:28px; color:var(--near-black); }
+  .load-track { height:16px; border-radius:9px; background:rgba(9,86,44,0.1); overflow:hidden; }
+  .load-fill { height:100%; border-radius:9px; background:linear-gradient(90deg,#0f9d5a,#12f280); }
+  .load-when { font-family:"Poppins",sans-serif; font-size:21px; color:rgba(21,23,22,0.66); line-height:1.35; }
+  .load-when b { color:var(--dark-green); }
+  .ej-tip { margin-top:24px; display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:22px 34px; }
+  .ej-tip b { font-family:"Poppins",sans-serif; font-weight:800; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); flex-shrink:0; }
+  .ej-tip span { font-family:"Poppins",sans-serif; font-size:23px; color:rgba(255,255,255,0.9); }
+
+  /* ══ 10 · PLACEHOLDER ══ */
+  .ph .bg{ background-image:url("assets/bg-dark.jpg"); }
+  .ph .content{ align-items:center; justify-content:center; text-align:center; }
+  .ph .ph-card{ border:2px dashed rgba(18,242,128,0.45); border-radius:26px; padding:70px 100px; background:rgba(18,242,128,0.04); max-width:1200px; }
+  .ph .ph-ic{ width:96px; height:96px; border-radius:24px; background:rgba(18,242,128,0.12); display:flex; align-items:center; justify-content:center; margin:0 auto 30px; }
+  .ph .ph-ic svg{ width:48px; height:48px; stroke:var(--green); stroke-width:1.8; fill:none; }
+  .ph .ph-eye{ font-family:"Poppins",sans-serif; font-weight:600; font-size:24px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(18,242,128,0.85); margin-bottom:20px; }
+  .ph .ph-title{ font-family:"Anta",sans-serif; font-size:82px; color:#fff; line-height:1.05; margin-bottom:24px; }
+  .ph .ph-sub{ font-family:"Poppins",sans-serif; font-weight:300; font-size:34px; color:rgba(255,255,255,0.75); line-height:1.5; }
+  .ph .ph-sub b{ color:var(--green); font-weight:600; }
+
+  /* ══ LO QUE TIENE NUESTRO AGENTE (tree + pipeline) ══ */
+  #sd10 .bg{ background-image:url("assets/bg-dark.jpg"); }
+  #sd10 .scrim{ background:
+     radial-gradient(circle at 20% 30%, rgba(18,242,128,0.10), transparent 44%),
+     radial-gradient(circle at 82% 70%, rgba(15,59,254,0.14), transparent 46%),
+     linear-gradient(0deg, rgba(8,12,10,0.60), rgba(8,12,10,0.60)); }
+  #sd10 .stage{ position:absolute; inset:0; padding:72px 110px 60px; display:flex; flex-direction:column; z-index:5; }
+  #sd10 .headrow{ display:flex; align-items:center; }
+  #sd10 .headrow .title-anta{ font-size:64px; margin-top:18px; }
+  #sd10 .headrow .title-anta span{ color:var(--green); }
+  #sd10 .live{ margin-left:auto; align-self:flex-start; font-family:"Poppins",sans-serif; font-weight:600; font-size:22px; color:#06210f; background:var(--green); border-radius:999px; padding:12px 26px; box-shadow:0 0 30px rgba(18,242,128,0.5); }
+  #sd10 .team{ flex:1; display:grid; grid-template-columns:1fr 42px 1fr 42px 1fr 42px 1fr; align-items:center; margin-top:34px; min-height:0; }
+  #sd10 .tarr{ display:flex; align-items:center; justify-content:center; }
+  #sd10 .tarr svg{ width:32px; height:32px; stroke:var(--green); stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px rgba(18,242,128,0.6)); }
+
+  #sd10 .fcard{ perspective:1400px; height:600px; cursor:pointer; }
+  #sd10 .finner{ position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.7s cubic-bezier(0.4,0.2,0.2,1); }
+  #sd10 .fcard.flipped .finner{ transform:rotateY(180deg); }
+  #sd10 .fface{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:22px; padding:32px 30px; display:flex; flex-direction:column; overflow:hidden; }
+  #sd10 .fface.front{ background:rgba(255,255,255,0.05); backdrop-filter:blur(12px); border:1.5px solid var(--a); box-shadow:0 22px 60px rgba(0,0,0,0.5), 0 0 34px var(--ag); }
+  #sd10 .fface.back{ transform:rotateY(180deg); background:linear-gradient(160deg, rgba(14,26,20,0.97), rgba(8,14,11,0.97)); border:1.5px solid var(--a); box-shadow:0 22px 60px rgba(0,0,0,0.5), 0 0 34px var(--ag); }
+  #sd10 .ric{ width:86px; height:86px; border-radius:22px; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--a) 14%, transparent); border:1.5px solid var(--a); margin-bottom:22px; }
+  #sd10 .ric svg{ width:44px; height:44px; stroke:var(--a); stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  #sd10 .rrole{ font-family:"Poppins",sans-serif; font-weight:700; font-size:17px; letter-spacing:0.14em; text-transform:uppercase; color:var(--a); }
+  #sd10 .rname{ font-family:"Anta",sans-serif; font-size:35px; color:#fff; line-height:1.08; margin:8px 0 14px; }
+  #sd10 .rdesc{ font-family:"Poppins",sans-serif; font-size:21.5px; color:rgba(255,255,255,0.72); line-height:1.48; }
+  #sd10 .rtech{ margin-top:auto; font-family:"Poppins",sans-serif; font-size:18px; color:rgba(255,255,255,0.85); background:color-mix(in srgb, var(--a) 12%, transparent); border:1.5px solid color-mix(in srgb, var(--a) 55%, transparent); border-radius:12px; padding:10px 16px; line-height:1.4; }
+  #sd10 .rtech b{ color:var(--a); }
+  #sd10 .mcp{ margin-top:auto; display:flex; align-items:center; gap:14px; background:rgba(16,230,196,0.08); border:1.5px dashed rgba(16,230,196,0.65); border-radius:12px; padding:12px 16px; }
+  #sd10 .mcp svg{ width:34px; height:34px; flex-shrink:0; stroke:#10e6c4; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px rgba(16,230,196,0.5)); }
+  #sd10 .mcp span{ font-family:"Poppins",sans-serif; font-size:18px; color:rgba(255,255,255,0.85); line-height:1.4; }
+  #sd10 .mcp span b{ color:#10e6c4; }
+  #sd10 .rhint{ margin-top:14px; display:flex; align-items:center; gap:8px; font-family:"Poppins",sans-serif; font-size:16px; color:rgba(255,255,255,0.45); }
+  #sd10 .rhint svg{ width:18px; height:18px; stroke:rgba(255,255,255,0.45); stroke-width:2; fill:none; stroke-linecap:round; }
+  #sd10 .btitle{ font-family:"Poppins",sans-serif; font-weight:800; font-size:17px; letter-spacing:0.14em; text-transform:uppercase; color:var(--a); margin-bottom:16px; }
+  #sd10 .btext{ font-family:"Poppins",sans-serif; font-size:22.5px; color:rgba(255,255,255,0.88); line-height:1.55; }
+  #sd10 .btext b{ color:var(--a); }
+  #sd10 .bghost{ position:absolute; right:-30px; bottom:-40px; font-family:"Anta",sans-serif; font-size:220px; line-height:1; color:color-mix(in srgb, var(--a) 10%, transparent); pointer-events:none; }
+
+  /* ══ CONECTOR MCP · APOLLO (sección completa) ══ */
+  #sdmcp .bg{ background-image:url("assets/bg-dark.jpg"); }
+  #sdmcp .scrim{ background:
+     radial-gradient(circle at 18% 40%, rgba(18,242,128,0.12), transparent 42%),
+     radial-gradient(circle at 84% 40%, rgba(15,59,254,0.18), transparent 44%),
+     linear-gradient(0deg, rgba(8,12,10,0.62), rgba(8,12,10,0.62)); }
+  #sdmcp .stage{ position:absolute; inset:0; padding:76px 120px 64px; display:flex; flex-direction:column; z-index:5; }
+  #sdmcp .title-anta{ font-size:64px; margin-top:18px; }
+  #sdmcp .title-anta span{ color:#10e6c4; text-shadow:0 0 34px rgba(16,230,196,0.5); }
+  #sdmcp .bridge{ flex:1; display:grid; grid-template-columns:440px 1fr 620px; align-items:center; margin-top:20px; min-height:0; }
+  #sdmcp .acard{ background:rgba(255,255,255,0.05); backdrop-filter:blur(12px); border:1.5px solid rgba(18,242,128,0.5); border-radius:24px; padding:40px 38px; text-align:center; box-shadow:0 22px 60px rgba(0,0,0,0.5), 0 0 34px rgba(18,242,128,0.14); }
+  #sdmcp .acard .ic{ width:96px; height:96px; margin:0 auto 20px; border-radius:26px; display:flex; align-items:center; justify-content:center; background:rgba(18,242,128,0.12); border:1.5px solid rgba(18,242,128,0.55); }
+  #sdmcp .acard .ic svg{ width:52px; height:52px; stroke:var(--green); stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  #sdmcp .acard .nm{ font-family:"Anta",sans-serif; font-size:40px; color:#fff; }
+  #sdmcp .acard .ds{ font-family:"Poppins",sans-serif; font-size:21px; color:rgba(255,255,255,0.62); line-height:1.45; margin-top:10px; }
+  #sdmcp .cable{ position:relative; height:200px; display:flex; align-items:center; justify-content:center; }
+  #sdmcp .cable svg.wire{ position:absolute; left:-10px; right:-10px; top:50%; width:calc(100% + 20px); height:12px; transform:translateY(-50%); overflow:visible; }
+  #sdmcp .cable .w{ fill:none; stroke:#10e6c4; stroke-width:4; stroke-linecap:round; stroke-dasharray:14 12; filter:drop-shadow(0 0 8px rgba(16,230,196,0.6)); animation:dashflow 3s linear infinite; }
+  #sdmcp .plug{ position:relative; z-index:2; width:130px; height:130px; border-radius:50%; background:#0b1512; border:2px solid #10e6c4; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 14px rgba(16,230,196,0.07), 0 0 50px rgba(16,230,196,0.35); }
+  #sdmcp .plug svg{ width:56px; height:56px; stroke:#10e6c4; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  #sdmcp .plug-lbl{ position:absolute; top:calc(50% + 84px); left:50%; transform:translateX(-50%); white-space:nowrap; font-family:"Poppins",sans-serif; font-weight:700; font-size:19px; letter-spacing:0.12em; text-transform:uppercase; color:#4fe9d1; }
+  #sdmcp .plug-sub{ position:absolute; top:calc(50% - 116px); left:50%; transform:translateX(-50%); white-space:nowrap; font-family:"Poppins",sans-serif; font-size:19px; color:rgba(255,255,255,0.55); }
+  #sdmcp .apollo{ background:rgba(255,255,255,0.05); backdrop-filter:blur(12px); border:1.5px solid rgba(79,139,255,0.6); border-radius:24px; padding:38px 44px; box-shadow:0 22px 60px rgba(0,0,0,0.5), 0 0 40px rgba(15,59,254,0.22); }
+  #sdmcp .apollo .tag{ font-family:"Poppins",sans-serif; font-weight:700; font-size:17px; letter-spacing:0.16em; text-transform:uppercase; color:#7ea6ff; }
+  #sdmcp .apollo .nm{ font-family:"Anta",sans-serif; font-size:58px; color:#fff; line-height:1; margin:8px 0 6px; }
+  #sdmcp .apollo .ds{ font-family:"Poppins",sans-serif; font-size:21px; color:rgba(255,255,255,0.65); }
+  #sdmcp .apollo .stats{ display:flex; gap:34px; margin:22px 0 20px; }
+  #sdmcp .apollo .st .n{ font-family:"Anta",sans-serif; font-size:52px; color:var(--green); text-shadow:0 0 28px rgba(18,242,128,0.45); line-height:1; }
+  #sdmcp .apollo .st:last-child .n{ color:#5e93ff; text-shadow:0 0 28px rgba(79,139,255,0.5); }
+  #sdmcp .apollo .st .l{ font-family:"Poppins",sans-serif; font-size:19px; color:rgba(255,255,255,0.6); margin-top:6px; }
+  #sdmcp .apollo .fil{ display:flex; flex-wrap:wrap; gap:10px; }
+  #sdmcp .apollo .fil span{ font-family:"Poppins",sans-serif; font-size:18px; color:#dbe8ff; background:rgba(77,134,255,0.14); border:1.5px solid rgba(79,139,255,0.5); border-radius:999px; padding:8px 18px; }
+  #sdmcp .qrow{ display:flex; align-items:center; gap:22px; background:linear-gradient(135deg,#0e1a14,#0a120e); border:1.5px solid rgba(16,230,196,0.30); border-radius:16px; padding:22px 32px; margin-top:26px; }
+  #sdmcp .qrow .ql{ font-family:"Poppins",sans-serif; font-weight:800; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:#4fe9d1; flex-shrink:0; }
+  #sdmcp .qrow .qt{ font-family:"Tilt Neon",sans-serif; font-size:24px; color:#fff; }
+  #sdmcp .qrow .qa{ flex-shrink:0; }
+  #sdmcp .qrow .qa svg{ width:30px; height:30px; stroke:var(--green); stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  #sdmcp .qrow .qc{ display:flex; gap:10px; flex-shrink:0; }
+  #sdmcp .qrow .qc span{ font-family:"Poppins",sans-serif; font-size:18px; color:var(--green); background:rgba(18,242,128,0.10); border:1.5px solid rgba(18,242,128,0.45); border-radius:999px; padding:8px 16px; white-space:nowrap; }
+
+  #sd10 .orq{ margin-top:30px; display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,#0e1a14,#0a120e); border:1.5px solid rgba(18,242,128,0.30); border-radius:16px; padding:20px 30px; }
+  #sd10 .orq b{ font-family:"Poppins",sans-serif; font-weight:800; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); flex-shrink:0; }
+  #sd10 .orq span{ font-family:"Poppins",sans-serif; font-size:22px; color:rgba(255,255,255,0.88); }
+  #sd10 .orq span strong{ color:var(--green); font-weight:600; }
+
+  /* ══ 11 · EJERCICIO SORPRESA (llamadas en frío) ══ */
+  #sd11 .bg{ background-image:url("assets/bg-blue.jpg"); }
+  #sd11 .stage{ position:absolute; inset:0; padding:84px 100px; display:flex; flex-direction:column; }
+  #sd11 .badge-sorpresa{ display:inline-flex; align-items:center; gap:12px; font-family:"Poppins",sans-serif; font-weight:700; font-size:22px; letter-spacing:0.1em; text-transform:uppercase; color:#fff; background:var(--blue); border-radius:999px; padding:12px 26px; width:fit-content; }
+  #sd11 .cc-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center; flex:1; margin-top:30px; }
+  #sd11 .cc-steps{ display:flex; flex-direction:column; gap:18px; margin-top:30px; }
+  #sd11 .cc-step{ display:flex; gap:22px; align-items:flex-start; }
+  #sd11 .cc-n{ font-family:"Anta",sans-serif; font-size:34px; color:var(--dark-green); min-width:46px; line-height:1.2; }
+  #sd11 .cc-tx{ font-family:"Poppins",sans-serif; font-size:29px; color:rgba(21,23,22,0.78); line-height:1.45; }
+  #sd11 .cc-tx b{ color:var(--near-black); }
+  #sd11 .cc-visual{ background:var(--near-black); border-radius:26px; padding:52px 46px; box-shadow:0 18px 60px rgba(9,40,24,0.18); border:1.5px solid rgba(18,242,128,0.25); text-align:center; }
+  #sd11 .cc-ic{ width:110px; height:110px; border-radius:50%; background:rgba(18,242,128,0.14); display:flex; align-items:center; justify-content:center; margin:0 auto 28px; }
+  #sd11 .cc-ic svg{ width:54px; height:54px; stroke:var(--green); stroke-width:1.8; fill:none; }
+  #sd11 .cc-big{ font-family:"Anta",sans-serif; font-size:40px; color:#fff; line-height:1.1; margin-bottom:16px; }
+  #sd11 .cc-note{ font-family:"Poppins",sans-serif; font-size:25px; color:rgba(255,255,255,0.68); line-height:1.5; }
+
+  /* ══ 13 · CÓMO LO CONSTRUIMOS (3 fases) ══ */
+  .ej3 .bg{ background-image:url("assets/bg-light.jpg"); }
+  .ej3 .fases{ display:flex; align-items:stretch; gap:8px; margin-top:38px; flex:1; }
+  .ej3 .fcard{ position:relative; flex:1; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:40px 36px; box-shadow:0 8px 30px rgba(9,40,24,0.06); display:flex; flex-direction:column; overflow:hidden; }
+  .ej3 .fcard.key{ background:rgba(18,242,128,0.08); border:2px solid rgba(18,242,128,0.55); }
+  .ej3 .fbar{ position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(135deg,#0f3bfe,#12f280); }
+  .ej3 .fghost{ position:absolute; top:16px; right:26px; font-family:"Anta",sans-serif; font-size:96px; color:rgba(9,86,44,0.07); line-height:1; }
+  .ej3 .fic{ width:64px; height:64px; border-radius:16px; background:rgba(18,242,128,0.12); display:flex; align-items:center; justify-content:center; margin-bottom:24px; }
+  .ej3 .fic svg{ width:32px; height:32px; stroke:var(--dark-green); stroke-width:2; fill:none; }
+  .ej3 .fname{ font-family:"Anta",sans-serif; font-size:30px; color:var(--near-black); line-height:1.1; margin-bottom:14px; }
+  .ej3 .fdesc{ font-family:"Poppins",sans-serif; font-size:24px; color:rgba(21,23,22,0.64); line-height:1.5; }
+  .ej3 .arrow{ display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ej3 .arrow svg{ width:40px; height:40px; stroke:var(--green); stroke-width:2.5; fill:none; }
+  .ej3 .exstrip{ margin-top:36px; display:flex; align-items:center; gap:18px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:26px 36px; }
+  .ej3 .exstrip b{ font-family:"Poppins",sans-serif; font-weight:800; font-size:19px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); }
+  .ej3 .exstrip span{ font-family:"Poppins",sans-serif; font-size:25px; color:rgba(255,255,255,0.9); }
+
+  /* ══ 15 · ANATOMÍA OBJECIONES ══ */
+  #sd15 .obj-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:44px; flex:1; }
+  #sd15 .ocard{ background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:32px 26px; box-shadow:0 8px 30px rgba(9,40,24,0.06); display:flex; flex-direction:column; }
+  #sd15 .otype{ font-family:"Anta",sans-serif; font-size:28px; color:var(--dark-green); letter-spacing:0.03em; margin-bottom:18px; }
+  #sd15 .osay{ font-family:"Poppins",sans-serif; font-style:italic; font-size:25px; color:var(--near-black); line-height:1.4; background:rgba(15,59,254,0.05); border-left:4px solid var(--blue); border-radius:0 10px 10px 0; padding:16px 18px; }
+  #sd15 .ofren{ margin-top:auto; padding-top:22px; }
+  #sd15 .ofren b{ font-family:"Poppins",sans-serif; font-weight:700; font-size:16px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(21,23,22,0.4); display:block; margin-bottom:8px; }
+  #sd15 .ofren span{ font-family:"Poppins",sans-serif; font-size:23px; color:rgba(21,23,22,0.72); line-height:1.4; }
+
+  /* ══ 16 · SIMULADOR (chat mockup) ══ */
+  #sd16 .bg{ background-image:url("assets/bg-dark.jpg"); }
+  #sd16 .stage{ position:absolute; inset:0; padding:70px 120px; display:flex; flex-direction:column; }
+  #sd16 .mock{ margin-top:26px; flex:1; background:#0f1613; border:1px solid rgba(18,242,128,0.22); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 24px 80px rgba(0,0,0,0.5); }
+  #sd16 .chrome{ display:flex; align-items:center; gap:10px; padding:18px 24px; background:#161f1b; border-bottom:1px solid rgba(255,255,255,0.06); }
+  #sd16 .cdot{ width:15px; height:15px; border-radius:50%; }
+  #sd16 .cdot.r{ background:#ff5f56; } #sd16 .cdot.y{ background:#ffbd2e; } #sd16 .cdot.g{ background:#27c93f; }
+  #sd16 .chrome .url{ margin-left:20px; font-family:"Poppins",sans-serif; font-size:20px; color:rgba(255,255,255,0.5); }
+  #sd16 .chrome .badge{ margin-left:auto; font-family:"Poppins",sans-serif; font-weight:700; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:var(--green); background:rgba(18,242,128,0.12); border:1px solid rgba(18,242,128,0.4); border-radius:999px; padding:7px 16px; display:flex; align-items:center; gap:8px; }
+  #sd16 .chrome .badge .pulse{ width:10px; height:10px; border-radius:50%; background:var(--green); animation:chip-pulse 2s infinite; }
+  #sd16 .chat{ flex:1; padding:28px 52px; display:flex; flex-direction:column; gap:16px; justify-content:flex-start; overflow:hidden; }
+  #sd16 .msg{ max-width:62%; padding:20px 28px; border-radius:22px; font-family:"Poppins",sans-serif; font-size:24px; line-height:1.42; }
+  #sd16 .msg .who{ font-weight:700; font-size:17px; letter-spacing:0.06em; text-transform:uppercase; display:block; margin-bottom:6px; opacity:0.85; }
+  #sd16 .msg.cli{ align-self:flex-start; background:#1e2b25; color:rgba(255,255,255,0.9); border-bottom-left-radius:6px; }
+  #sd16 .msg.cli .who{ color:#6ea8ff; }
+  #sd16 .msg.ven{ align-self:flex-end; background:rgba(18,242,128,0.14); border:1px solid rgba(18,242,128,0.3); color:#eafff4; border-bottom-right-radius:6px; }
+  #sd16 .msg.ven .who{ color:var(--green); }
+  #sd16 .prompt-row{ padding:22px 40px; border-top:1px solid rgba(255,255,255,0.07); font-family:"Poppins",sans-serif; font-size:23px; color:rgba(255,255,255,0.5); }
+  #sd16 .prompt-row .cap{ color:var(--green); font-weight:700; }
+
+  /* ══ 17 · CIERRE + HABILIDADES BLANDAS ══ */
+  #sd17 .bg{ background-image:url("assets/divisor.png"); }
+  #sd17 .scrim{ background:linear-gradient(90deg, rgba(10,14,12,0.85), rgba(10,14,12,0.62)); }
+  #sd17 .content{ align-items:center; justify-content:center; text-align:center; }
+  #sd17 .closer{ font-family:"Tilt Neon",sans-serif; font-size:44px; color:rgba(255,255,255,0.62); margin-bottom:22px; }
+  #sd17 .closer b{ color:var(--green); }
+  #sd17 .contact-card{ background:rgba(9,86,44,0.55); border:2px solid var(--green); border-radius:26px; padding:60px 100px; backdrop-filter:blur(16px); box-shadow:0 8px 64px rgba(18,242,128,0.25); }
+  #sd17 .contact-title{ font-family:"Anta",sans-serif; font-size:84px; color:var(--green); letter-spacing:0.04em; margin-bottom:14px; }
+  #sd17 .contact-name{ font-family:"Tilt Neon",sans-serif; font-size:44px; color:var(--white); margin-bottom:40px; }
+  #sd17 .contact-row{ display:flex; gap:60px; justify-content:center; align-items:center; }
+  #sd17 .contact-item{ font-family:"Poppins",sans-serif; font-size:30px; color:rgba(255,255,255,0.9); display:flex; align-items:center; gap:14px; }
+  #sd17 .contact-item svg{ width:30px; height:30px; stroke:var(--green); stroke-width:2; fill:none; flex-shrink:0; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ══ 01 · PORTADA ══ -->
+  <section data-label="01 Portada" id="sd1">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="cover-text">
+      <div class="eyebrow-chip"><span class="dot"></span>COLMEN IA · Taller en vivo</div>
+      <h1>VENDER<br>CON <span class="accent">IA</span></h1>
+    </div>
+  </section>
+
+  <!-- ══ 01b · QUIÉNES SOMOS (duo verde/azul) ══ -->
+  <section data-label="02 Quiénes somos" id="sd1c">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="stage">
+      <div class="label-tag">Quiénes somos</div>
+      <div class="title-anta">HOY TE <span class="grad">ACOMPAÑAMOS</span></div>
+      <div class="duo">
+        <div class="pcard g">
+          <div class="glowbar"></div>
+          <div class="pchip"><span class="dot"></span>Estrategia comercial IA</div>
+          <div class="pname">GABRIEL<br>RINCÓN</div>
+          <div class="prole">La IA aplicada al proceso de venta, de la prospección al cierre.</div>
+          <div class="pfound">
+            <div class="flabel">Founder de</div>
+            <div class="fcompany">COLMEN IA</div>
+          </div>
+        </div>
+        <div class="pcard b">
+          <div class="glowbar"></div>
+          <div class="pchip"><span class="dot"></span>Habilidades blandas</div>
+          <div class="pname">FRANCISCO<br>VARGAS</div>
+          <div class="prole">Comunicación y persuasión: lo que cierra cuando la IA ya hizo lo suyo.</div>
+          <div class="pfound">
+            <div class="flabel">Founder de</div>
+            <div class="fcompany">POWERTALK</div>
+          </div>
+        </div>
+        <div class="plus"><span>+</span></div>
+      </div>
+      <div class="foot">
+        <div class="tag"><b>Hard</b> + <b class="bl">soft skills</b> para equipos comerciales</div>
+        <div class="apoya">Apoya · <strong>Innovalab CCB</strong> — Cámara de Comercio de Bogotá</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 02 · IA EN EL MUNDO COMERCIAL (divisor intro) ══ -->
+  <section data-label="03 IA en el mundo comercial" id="sd1b" class="divider">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="content">
+      <div class="section-label"><span class="pulse"></span>El punto de partida</div>
+      <h2>INTELIGENCIA<br><span>ARTIFICIAL</span></h2>
+      <div class="tagline">en el mundo comercial</div>
+    </div>  </section>
+
+  <!-- ══ 03 · FUNDAMENTO · RADAR 62.8% ══ -->
+  <section data-label="04 Fundamento · IA en ventas" id="sd2">
+    <div class="bg"></div>
+    <div class="layout">
+      <div class="left-col">
+        <div class="label-tag dark">Fundamento · Anthropic Economic Index</div>
+        <div class="title-anta dark">¿Cómo la IA transforma los equipos comerciales?</div>
+        <div class="quote-card">
+          <p>"Los representantes de ventas tienen una exposición del <span>62.8%</span>. Su tarea automatizada líder es contactar clientes para demostrar productos y solicitar pedidos."</p>
+          <div class="source">— Anthropic Economic Index</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <img src="assets/radar-aei.png" alt="Anthropic Economic Index — cobertura teórica vs observada por ocupación">
+      </div>
+    </div>  </section>
+
+  <!-- ══ 03 · FUNDAMENTO · 1.7x ══ -->
+  <section data-label="05 Fundamento · 1.7x" id="sd3">
+    <div class="bg"></div>
+    <div class="content">
+      <div class="eyebrow-up">Fundamento · ¿Y qué gano con esto?</div>
+      <div class="big-num">1.7<span>×</span></div>
+      <div class="quote-main">Los equipos comerciales que combinan experiencias personalizadas con IA generativa tienen <strong>1.7 veces más probabilidades</strong> de aumentar su cuota de mercado</div>
+      <div class="source-row">
+        <div class="srow-line"></div>
+        <div class="source-name">McKinsey &amp; Company</div>
+        <div class="srow-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 04 · CRONOGRAMA "LO QUE VAMOS A HACER" (4 estaciones) ══ -->
+  <section data-label="06 Lo que vamos a hacer" id="sd4" class="lightbg">
+    <div class="bg"></div>
+    <div class="stage">
+      <div class="label-tag dark">Cronograma del taller</div>
+      <div class="title-anta dark" style="font-size:64px;">Lo que vamos a <span style="color:var(--dark-green)">hacer</span></div>
+      <div class="met">
+        <div class="mcard hot">
+          <div class="mbar"></div>
+          <div class="mbadge">Empezamos</div>
+          <div class="mnum">01</div>
+          <div class="mname">Tu cliente objetivo</div>
+          <div class="mdesc">Prompteamos el mercado: a quién le vendes y qué le duele.</div>
+          <div class="mico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="1.8"/></svg></div>
+          <div class="mcat">Prompts</div>
+        </div>
+        <div class="mcard">
+          <div class="mbar"></div>
+          <div class="mnum">02</div>
+          <div class="mname">Agente de prospección</div>
+          <div class="mdesc">Usamos un agente ya listo que saca prospectos reales en frío.</div>
+          <div class="mico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div>
+          <div class="mcat">Agente que les doy</div>
+        </div>
+        <div class="mcard">
+          <div class="mbar"></div>
+          <div class="mnum">03</div>
+          <div class="mname">Skill de seguimiento</div>
+          <div class="mdesc">Le equipamos juntos a tu agente la skill que redacta seguimientos por Gmail.</div>
+          <div class="mico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <div class="mcat">Lo construyes tú</div>
+        </div>
+        <div class="mcard">
+          <div class="mbar"></div>
+          <div class="mnum">04</div>
+          <div class="mname">Manejo de objeciones</div>
+          <div class="mdesc">Entrenamos respuestas frente a un cliente difícil simulado.</div>
+          <div class="mico"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 10h8M8 14h5"/></svg></div>
+          <div class="mcat">Roleplay en vivo</div>
+        </div>
+      </div>
+      <div class="soft"><b>Y en el camino</b><span>habilidades blandas para ser los comerciales más competitivos del mercado.</span></div>
+    </div>  </section>
+
+  <!-- ══ 06 · PROSPECCIÓN COMERCIAL 360° (círculo grande, animado) ══ -->
+  <section data-label="07 Prospección 360°" id="sd4b" class="lightbg">
+    <div class="bg"></div>
+    <div class="aura"></div>
+    <div class="head">
+      <div class="label-tag dark">El ciclo comercial</div>
+      <div class="title-anta dark" style="font-size:56px;">Un ciclo de <span style="color:var(--dark-green)">360°</span></div>
+    </div>
+    <svg class="ring" viewBox="0 0 1920 1080">
+      <defs>
+        <linearGradient id="sd4brg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0f3bfe"/><stop offset="1" stop-color="#12f280"/>
+        </linearGradient>
+        <marker id="sd4barr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#12f280"/>
+        </marker>
+      </defs>
+      <circle class="spin" cx="960" cy="560" r="384" fill="none" stroke="rgba(18,242,128,0.28)" stroke-width="2" stroke-dasharray="2 20" stroke-linecap="round"/>
+      <g class="arcs">
+        <path d="M1042.3 230.1 A340 340 0 0 1 1286.8 653.7" fill="none" stroke="url(#sd4brg)" stroke-width="7" stroke-linecap="round" marker-end="url(#sd4barr)"/>
+        <path d="M1204.5 796.2 A340 340 0 0 1 715.5 796.2" fill="none" stroke="url(#sd4brg)" stroke-width="7" stroke-linecap="round" marker-end="url(#sd4barr)"/>
+        <path d="M633.2 653.7 A340 340 0 0 1 877.7 230.1" fill="none" stroke="url(#sd4brg)" stroke-width="7" stroke-linecap="round" marker-end="url(#sd4barr)"/>
+      </g>
+      <circle class="comet" cx="960" cy="560" r="340" fill="none" stroke="#12f280" stroke-width="5" stroke-linecap="round" stroke-dasharray="46 2090"/>
+    </svg>
+
+    <div class="hub"><div class="n">360°</div><div class="t">vuelve a<br>empezar</div></div>
+
+    <div class="disc d1"><span class="bdg">1</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2"/></svg></div>
+    <div class="disc d2"><span class="bdg">2</span><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></div>
+    <div class="disc d3"><span class="bdg">3</span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+
+    <div class="lab l1"><div class="lt">Entendimiento del cliente</div><div class="ld">Su dolor, su sector y quién decide.</div></div>
+    <div class="lab l2"><div class="lt">Contacto</div><div class="ld">Un mensaje que le importa, no spam.</div></div>
+    <div class="lab l3"><div class="lt">Cierre del negocio</div><div class="ld">Agendas, resuelves y cierras.</div></div>
+  </section>
+
+  <!-- ══ 07 · LOS DISTINTOS CLAUDES (copiada de Comatel clase1) ══ -->
+  <section data-label="08 Los Claudes" id="sd6">
+    <div class="bg" style="background-image:url('assets/bg-light.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:90px 120px;">
+      <div class="label-tag dark">Ecosistema</div>
+      <div class="title-anta dark" style="font-size:76px; line-height:1.0; margin-bottom:52px;">Los distintos <span style="color:var(--dark-green);">Claudes</span></div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:32px;">
+
+        <div style="background:white; border-radius:20px; padding:44px 36px; box-shadow:0 4px 32px rgba(9,86,44,0.10); border:1.5px solid rgba(9,86,44,0.1); display:flex; flex-direction:column; gap:24px;">
+          <div style="width:56px; height:56px; border-radius:14px; background:rgba(18,242,128,0.15); display:flex; align-items:center; justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div style="font-family:'Anta',sans-serif; font-size:34px; color:var(--near-black); line-height:1.1;">Claude Chat</div>
+          <div style="width:40px; height:3px; background:var(--green); border-radius:2px;"></div>
+          <div style="font-family:'Poppins',sans-serif; font-weight:300; font-size:26px; color:rgba(21,23,22,0.65); line-height:1.55;">Conversación, preguntas y respuestas, redacción y análisis en tiempo real.</div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-size:24px; font-weight:600; color:var(--dark-green); letter-spacing:0.08em; text-transform:uppercase;">claude.ai</div>
+        </div>
+
+        <div style="background:white; border-radius:20px; padding:44px 36px; box-shadow:0 4px 32px rgba(9,86,44,0.10); border:1.5px solid rgba(9,86,44,0.1); display:flex; flex-direction:column; gap:24px;">
+          <div style="width:56px; height:56px; border-radius:14px; background:rgba(18,242,128,0.15); display:flex; align-items:center; justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <div style="font-family:'Anta',sans-serif; font-size:34px; color:var(--near-black); line-height:1.1;">Claude CoWork</div>
+          <div style="width:40px; height:3px; background:var(--green); border-radius:2px;"></div>
+          <div style="font-family:'Poppins',sans-serif; font-weight:300; font-size:26px; color:rgba(21,23,22,0.65); line-height:1.55;">Colaboración en equipo, proyectos compartidos y flujos de trabajo empresarial.</div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-size:24px; font-weight:600; color:var(--dark-green); letter-spacing:0.08em; text-transform:uppercase;">Teams</div>
+        </div>
+
+        <div style="background:white; border-radius:20px; padding:44px 36px; box-shadow:0 4px 32px rgba(9,86,44,0.10); border:1.5px solid rgba(9,86,44,0.1); display:flex; flex-direction:column; gap:24px;">
+          <div style="width:56px; height:56px; border-radius:14px; background:rgba(18,242,128,0.15); display:flex; align-items:center; justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2"><circle cx="13.5" cy="6.5" r="0.5" fill="#09562c"></circle><circle cx="17.5" cy="10.5" r="0.5" fill="#09562c"></circle><circle cx="8.5" cy="7.5" r="0.5" fill="#09562c"></circle><circle cx="6.5" cy="12.5" r="0.5" fill="#09562c"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+          </div>
+          <div style="font-family:'Anta',sans-serif; font-size:34px; color:var(--near-black); line-height:1.1;">Claude Design</div>
+          <div style="width:40px; height:3px; background:var(--green); border-radius:2px;"></div>
+          <div style="font-family:'Poppins',sans-serif; font-weight:300; font-size:26px; color:rgba(21,23,22,0.65); line-height:1.55;">Diseño de interfaces, presentaciones, sistemas visuales y activos de marca.</div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-size:24px; font-weight:600; color:var(--dark-green); letter-spacing:0.08em; text-transform:uppercase;">claude.ai/design</div>
+        </div>
+
+        <div style="background:var(--near-black); border-radius:20px; padding:44px 36px; box-shadow:0 4px 32px rgba(18,242,128,0.15); border:1.5px solid rgba(18,242,128,0.2); display:flex; flex-direction:column; gap:24px;">
+          <div style="width:56px; height:56px; border-radius:14px; background:rgba(18,242,128,0.15); display:flex; align-items:center; justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <div style="font-family:'Anta',sans-serif; font-size:34px; color:white; line-height:1.1;">Claude Code</div>
+          <div style="width:40px; height:3px; background:var(--green); border-radius:2px;"></div>
+          <div style="font-family:'Poppins',sans-serif; font-weight:300; font-size:26px; color:rgba(255,255,255,0.6); line-height:1.55;">Desarrollo de software, automatizaciones, scripts y agentes técnicos desde terminal.</div>
+          <div style="margin-top:auto; font-family:'Poppins',sans-serif; font-size:24px; font-weight:600; color:var(--green); letter-spacing:0.08em; text-transform:uppercase;">Terminal / CLI</div>
+        </div>
+
+      </div>
+    </div>  </section>
+
+  <!-- ══ 07 · DIVISOR · PASO 1 ══ -->
+  <section data-label="09 Divisor · Cliente objetivo" id="sd7" class="divider">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="content">
+      <div class="section-label"><span class="pulse"></span>Paso 1 · Prompteamos el mercado</div>
+      <h2>¿A quién le <span>vendemos</span>?</h2>
+      <div class="tagline">antes de vender, hay que saber a quién</div>
+      <div class="kicker">Definir el cliente objetivo es la base de todo lo demás</div>
+    </div>  </section>
+
+  <!-- ══ 08 · PROMPT · IDENTIFICANDO EL MERCADO OBJETIVO ══ -->
+  <section data-label="10 Prompt · Mercado objetivo" id="sd8" class="lightbg">
+    <div class="bg"></div>
+    <div class="stage">
+      <div class="label-tag dark">El prompt de hoy · se los comparto completo</div>
+      <div class="title-anta dark" style="font-size:60px;">El Arquitecto de <span style="color:var(--dark-green)">Cliente Ideal</span></div>
+      <div class="pdoc">
+        <div class="pdoc-head">
+          <span class="k">Prompt maestro · Arquitecto de Cliente Ideal™</span>
+          <span class="chip">Solo pégalo en Claude — él te entrevista</span>
+        </div>
+        <div class="pdoc-body">
+          <div class="pf">
+            <div class="lbl">Rol</div>
+            <div class="val">Un <b>estratega senior de segmentación</b> y buyer personas, formado en los marcos clásicos (Kotler, Jobs-to-be-Done, Buyer Persona).</div>
+          </div>
+          <div class="pf">
+            <div class="lbl">Cómo trabaja</div>
+            <div class="val"><b>Entrevista guiada por fases</b>, una pregunta a la vez. Se adapta a tu ruta: ya tengo clientes · casi ninguno · solo una idea.</div>
+          </div>
+          <div class="pf">
+            <div class="lbl">Las 3 capas</div>
+            <div class="val">Segmento → <b>ICP</b> (la empresa ideal, si vendes B2B) → <b>Buyer Persona</b> (la persona que decide comprar).</div>
+          </div>
+          <div class="pf">
+            <div class="lbl">Regla de oro</div>
+            <div class="val"><b>No inventa nada de tu negocio</b>: separa dato real de hipótesis por validar.</div>
+          </div>
+          <div class="pf">
+            <div class="lbl">Valida</div>
+            <div class="val"><b>Investiga tu mercado en internet</b>: tendencias, dolores documentados, competidores y canales.</div>
+          </div>
+          <div class="pf">
+            <div class="lbl">Te entrega</div>
+            <div class="val">Una <b>ficha visual de tu cliente ideal</b>: dolores, disparador de compra, objeciones, dónde encontrarlo y el mensaje gancho.</div>
+          </div>
+        </div>
+      </div>
+    </div>  </section>
+
+  <!-- ══ 09 · DIVISOR · AHORA SÍ, A USAR NUESTRO AGENTE ══ -->
+  <section data-label="11 Divisor · Usar el agente" id="sd9" class="divider">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="content">
+      <div class="section-label"><span class="pulse"></span>Paso 2 · El agente que les doy</div>
+      <h2>Ahora sí: a usar<br>nuestro <span>agente</span></h2>
+      <div class="tagline">prospección en frío con Apollo</div>
+      <div class="kicker">Extrae prospectos reales con la información que necesitas para contactar</div>
+    </div>  </section>
+
+  <!-- ══ ANATOMÍA DEL AGENTE (copiada de comatel/clase3 s7) ══ -->
+  <section data-label="12 Anatomía del agente" id="s7">
+    <div class="bg" style="background-image:url('assets/divisor.png')"></div>
+    <div class="s7-scrim"></div>
+
+    <div class="s7-frame">
+      <img src="assets/c3-agent.png" alt="Agente 3D">
+      <span class="s7-plate">Tu agente</span>
+    </div>
+    <svg class="s7-hud" viewBox="0 0 1920 1080">
+      <path class="link-g" d="M622 350 C 770 351, 860 353, 966 353"/>
+      <circle class="dot-g" cx="972" cy="353" r="8"/>
+      <path class="link-b" d="M622 648 C 770 625, 862 606, 966 603"/>
+      <circle class="dot-b" cx="972" cy="603" r="8"/>
+      <path class="link-c" d="M622 892 C 770 872, 862 856, 966 853"/>
+      <circle class="dot-c" cx="972" cy="853" r="8"/>
+    </svg>
+
+    <div class="s7-head">
+      <div class="eyebrow-chip"><span class="dot"></span>La anatomía · qué tiene por dentro</div>
+      <div class="s7-title">Equipa tu <span>agente</span></div>
+    </div>
+
+    <!-- CARD 1 · CEREBRO -->
+    <div class="s7-card" style="top:248px; --a:#12f280; --ag:rgba(18,242,128,0.30);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#031409" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot">Cabeza · el cerebro</div>
+        <div class="s7-name">CLAUDE.md</div>
+        <div class="s7-desc">Las reglas y el contexto que tu agente <strong style="color:#eafff4;">SIEMPRE</strong> tiene presente.</div>
+      </div>
+      <div class="s7-rar">Núcleo</div>
+    </div>
+
+    <!-- CARD 2 · HERRAMIENTAS -->
+    <div class="s7-card" style="top:498px; --a:#4d86ff; --ag:rgba(77,134,255,0.30);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#03102a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2 2-2-2 2-2z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot" style="color:#7aa6ff;">Manos · equipables</div>
+        <div class="s7-name">Skills</div>
+        <div class="s7-desc">Las herramientas que <strong style="color:#dbe8ff;">elige y usa</strong> según la tarea.</div>
+        <div class="s7-inv">
+          <span class="s7-chip">prospectar</span>
+          <span class="s7-chip">seguimiento</span>
+          <span class="s7-chip ghost">+ equipa más</span>
+        </div>
+      </div>
+      <div class="s7-rar" style="color:#7aa6ff; border-color:#4d86ff;">Equipables</div>
+    </div>
+
+    <!-- CARD 3 · ZAPATOS -->
+    <div class="s7-card" style="top:748px; --a:#10e6c4; --ag:rgba(16,230,196,0.28);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#02201b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot" style="color:#4fe9d1;">Pies · los zapatos</div>
+        <div class="s7-name">Conectores MCP</div>
+        <div class="s7-desc">Lo <strong style="color:#c9fff6;">llevan a tus sistemas</strong> — Apollo, Gmail, tu CRM.</div>
+      </div>
+      <div class="s7-rar" style="color:#4fe9d1; border-color:#10e6c4;">Accesos</div>
+    </div>
+  </section>
+
+  <style>
+    #s7 .s7-scrim { position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(circle at 21% 32%, rgba(18,242,128,0.20), transparent 42%),
+        radial-gradient(circle at 80% 74%, rgba(77,134,255,0.18), transparent 46%),
+        linear-gradient(180deg, rgba(6,12,9,0.90), rgba(4,9,7,0.95)); }
+    #s7 .s7-frame { position:absolute; left:80px; top:200px; width:540px; height:806px; z-index:2; pointer-events:none;
+      border-radius:26px; overflow:hidden; border:2px solid rgba(18,242,128,0.55);
+      background:radial-gradient(ellipse at 50% 32%, #16271e, #060d0a 72%);
+      box-shadow:0 24px 72px rgba(0,0,0,0.6), 0 0 56px rgba(18,242,128,0.22), inset 0 0 70px rgba(0,0,0,0.5); }
+    #s7 .s7-frame img { width:100%; height:100%; object-fit:cover; object-position:center 46%; display:block; }
+    #s7 .s7-frame::before { content:""; position:absolute; top:16px; left:16px; width:32px; height:32px; border-top:3px solid var(--green); border-left:3px solid var(--green); opacity:0.9; }
+    #s7 .s7-frame::after { content:""; position:absolute; bottom:16px; right:16px; width:32px; height:32px; border-bottom:3px solid var(--green); border-right:3px solid var(--green); opacity:0.9; }
+    #s7 .s7-plate { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:3;
+      font-family:"Poppins",sans-serif; font-weight:700; font-size:18px; letter-spacing:0.18em; text-transform:uppercase;
+      color:#06210f; background:var(--green); border-radius:9999px; padding:9px 26px; box-shadow:0 0 26px rgba(18,242,128,0.6); }
+    #s7 .s7-hud { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
+    #s7 .dot-g { fill:#12f280; filter:drop-shadow(0 0 8px rgba(18,242,128,0.95)); }
+    #s7 .dot-b { fill:#4d86ff; filter:drop-shadow(0 0 8px rgba(77,134,255,0.95)); }
+    #s7 .dot-c { fill:#10e6c4; filter:drop-shadow(0 0 8px rgba(16,230,196,0.95)); }
+    #s7 .link-g { fill:none; stroke:#12f280; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(18,242,128,0.5)); animation:dashflow 3.8s linear infinite; }
+    #s7 .link-b { fill:none; stroke:#4d86ff; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(77,134,255,0.5)); animation:dashflow 4.2s linear infinite; }
+    #s7 .link-c { fill:none; stroke:#10e6c4; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(16,230,196,0.5)); animation:dashflow 4.6s linear infinite; }
+
+    #s7 .s7-head { position:absolute; left:120px; top:66px; z-index:5; }
+    #s7 .s7-title { font-family:"Anta",sans-serif; font-size:66px; color:#fff; letter-spacing:0.02em; margin-top:20px; line-height:1; }
+    #s7 .s7-title span { color:var(--green); }
+    #s7 .eyebrow-chip{ color:#fff; background:rgba(18,242,128,0.12); border-color:rgba(18,242,128,0.55); }
+
+    #s7 .s7-card { position:absolute; left:980px; width:800px; height:210px; border-radius:22px; padding:26px 34px;
+      display:flex; align-items:center; gap:30px;
+      background:linear-gradient(145deg, rgba(15,28,21,0.94), rgba(8,15,11,0.94));
+      border:1.5px solid var(--a); z-index:4;
+      box-shadow:0 20px 56px rgba(0,0,0,0.55), 0 0 36px var(--ag), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    #s7 .s7-card::before { content:""; position:absolute; top:14px; left:14px; width:22px; height:22px; border-top:2px solid var(--a); border-left:2px solid var(--a); opacity:0.75; }
+    #s7 .s7-card::after  { content:""; position:absolute; bottom:14px; right:14px; width:22px; height:22px; border-bottom:2px solid var(--a); border-right:2px solid var(--a); opacity:0.75; }
+    #s7 .hex { width:112px; height:112px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+      clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      background:linear-gradient(150deg, var(--a), rgba(0,0,0,0.25)); box-shadow:0 0 26px var(--ag); }
+    #s7 .hex svg { width:52px; height:52px; }
+    #s7 .s7-body { display:flex; flex-direction:column; }
+    #s7 .s7-slot { font-family:"Poppins",sans-serif; font-weight:700; font-size:17px; letter-spacing:0.16em; text-transform:uppercase; color:var(--green); }
+    #s7 .s7-name { font-family:"Anta",sans-serif; font-size:40px; color:#fff; line-height:1; margin:6px 0 9px; }
+    #s7 .s7-desc { font-family:"Poppins",sans-serif; font-size:22px; color:rgba(255,255,255,0.66); line-height:1.4; max-width:470px; }
+    #s7 .s7-inv { display:flex; gap:10px; margin-top:14px; }
+    #s7 .s7-chip { font-family:"Poppins",sans-serif; font-size:18px; color:#dbe8ff; background:rgba(77,134,255,0.16); border:1.5px solid rgba(77,134,255,0.45); border-radius:9px; padding:7px 15px; white-space:nowrap; }
+    #s7 .s7-chip.ghost { color:rgba(219,232,255,0.6); background:transparent; border-style:dashed; }
+    #s7 .s7-rar { margin-left:auto; align-self:flex-start; font-family:"Poppins",sans-serif; font-weight:700; font-size:15px; letter-spacing:0.12em; text-transform:uppercase; color:var(--a); background:rgba(255,255,255,0.04); border:1.5px solid var(--a); border-radius:20px; padding:7px 16px; }
+  </style>
+
+  <!-- ══ CUÁNDO SE CARGA CADA COSA / TOKENS (copiada de comatel/clase3 s8) ══ -->
+  <section data-label="13 Cuándo se carga cada cosa" id="s8t" class="lightbg">
+    <div class="bg"></div>
+    <div style="position:absolute; inset:0; padding:80px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="label-tag dark">"¿Y por qué no meto todo en el CLAUDE.md?"</div>
+      <div class="title-anta dark" style="font-size:58px; margin-bottom:38px;">Cada pieza se carga en <span style="color:var(--dark-green)">momentos distintos</span></div>
+
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>CLAUDE.md</div>
+        <div class="load-track"><div class="load-fill" style="width:100%;"></div></div>
+        <div class="load-when"><b>Siempre</b>, al inicio de cada sesión.</div>
+      </div>
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>Skills</div>
+        <div class="load-track"><div class="load-fill" style="width:42%;"></div></div>
+        <div class="load-when"><b>Solo cuando son relevantes</b> — por eso pueden ser largas sin costo.</div>
+      </div>
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>Conectores MCP</div>
+        <div class="load-track"><div class="load-fill" style="width:28%;"></div></div>
+        <div class="load-when"><b>Cuando la tarea lo pide.</b></div>
+      </div>
+      <div class="ej-tip"><b>Por eso</b><span>Cada línea del CLAUDE.md se paga en <strong>tokens</strong> en <strong>cada</strong> sesión; las skills se pagan solo cuando se usan. Un CLAUDE.md gordo diluye lo que sí importa.</span></div>
+    </div>
+  </section>
+
+  <!-- ══ 10 · LO QUE TIENE NUESTRO AGENTE (tree + pipeline) ══ -->
+  <section data-label="14 Lo que tiene el agente" id="sd10">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="stage">
+      <div class="headrow">
+        <div>
+          <div class="eyebrow-chip" style="color:#fff;"><span class="dot"></span>Paso 2 · Por dentro</div>
+          <div class="title-anta">Lo que tiene nuestro <span>agente</span></div>
+        </div>
+        <div class="live">Lo vemos funcionar en vivo</div>
+      </div>
+      <div class="team">
+
+        <!-- 1 · EL DIRECTOR (CLAUDE.md) -->
+        <div class="fcard" style="--a:#12f280; --ag:rgba(18,242,128,0.16);" onclick="this.classList.toggle('flipped')">
+          <div class="finner">
+            <div class="fface front">
+              <div class="ric"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg></div>
+              <div class="rrole">El director</div>
+              <div class="rname">Te entrevista y coordina</div>
+              <div class="rdesc">Primero te hace preguntas sobre tu negocio y tu cliente ideal. Solo cuando entiende a quién buscas, pone a trabajar al resto del equipo.</div>
+              <div class="rtech">Por dentro: el <b>CLAUDE.md</b> — el cerebro de la slide anterior</div>
+              <div class="rhint"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8l4 4-4 4"/></svg>Clic · ¿por qué importa?</div>
+            </div>
+            <div class="fface back">
+              <div class="bghost">01</div>
+              <div class="btitle">Por qué importa</div>
+              <div class="btext">Sin dirección, la IA <b>inventa</b>. Aquí nada arranca hasta confirmar contigo a quién le vendes — y luego ejecuta el plan <b>en orden, sin perderse</b>.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tarr"><svg viewBox="0 0 24 24"><path d="M4 12h14"/><path d="m12 6 6 6-6 6"/></svg></div>
+
+        <!-- 2 · EL BUSCADOR (buscar-prospectos + Apollo) -->
+        <div class="fcard" style="--a:#4d86ff; --ag:rgba(77,134,255,0.18);" onclick="this.classList.toggle('flipped')">
+          <div class="finner">
+            <div class="fface front">
+              <div class="ric"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
+              <div class="rrole">El buscador</div>
+              <div class="rname">Consigue la lista</div>
+              <div class="rdesc">Sale a buscar empresas y personas <b style="color:#fff;">reales</b> que encajan con tu cliente ideal, y vuelve con nombres, cargos y datos de contacto.</div>
+              <div class="mcp"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span><b>Conector MCP · Apollo</b> — el enchufe a una base con millones de empresas y contactos</span></div>
+              <div class="rhint"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8l4 4-4 4"/></svg>Clic · ¿por qué importa?</div>
+            </div>
+            <div class="fface back">
+              <div class="bghost">02</div>
+              <div class="btitle">Por qué importa</div>
+              <div class="btext">Lo que antes eran <b>horas googleando</b>, el agente lo hace en minutos consultando Apollo directo. Ese "enchufe" a la base de datos es un <b>conector MCP</b> — los pies del agente.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tarr"><svg viewBox="0 0 24 24"><path d="M4 12h14"/><path d="m12 6 6 6-6 6"/></svg></div>
+
+        <!-- 3 · EL ANALISTA (validar-senales) -->
+        <div class="fcard" style="--a:#4d86ff; --ag:rgba(77,134,255,0.18);" onclick="this.classList.toggle('flipped')">
+          <div class="finner">
+            <div class="fface front">
+              <div class="ric"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg></div>
+              <div class="rrole">El analista</div>
+              <div class="rname">Filtra y prioriza</div>
+              <div class="rdesc">No todos valen lo mismo: revisa cada prospecto y le pone <b style="color:#fff;">puntaje</b> según las señales de que necesita lo tuyo ahora.</div>
+              <div class="rtech">Busca <b>señales de compra</b>: están creciendo, contratando, con el dolor que tú resuelves</div>
+              <div class="rhint"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8l4 4-4 4"/></svg>Clic · ¿por qué importa?</div>
+            </div>
+            <div class="fface back">
+              <div class="bghost">03</div>
+              <div class="btitle">Por qué importa</div>
+              <div class="btext">Tu tiempo vale: mejor <b>10 prospectos calientes</b> que 100 fríos. Y cada puntaje viene con la <b>evidencia</b> de dónde lo vio — nada de corazonadas.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tarr"><svg viewBox="0 0 24 24"><path d="M4 12h14"/><path d="m12 6 6 6-6 6"/></svg></div>
+
+        <!-- 4 · EL QUE ENTREGA (generar-entregables + Python) -->
+        <div class="fcard" style="--a:#10e6c4; --ag:rgba(16,230,196,0.16);" onclick="this.classList.toggle('flipped')">
+          <div class="finner">
+            <div class="fface front">
+              <div class="ric"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h8"/></svg></div>
+              <div class="rrole">El que entrega</div>
+              <div class="rname">Informe + Excel listos</div>
+              <div class="rdesc">Convierte todo el trabajo en un informe claro y un <b style="color:#fff;">Excel bonito y ordenado</b>, listo para salir a llamar.</div>
+              <div class="rtech">Un mini-programa en <b>Python</b> arma el Excel automáticamente, con formato y colores</div>
+              <div class="rhint"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8l4 4-4 4"/></svg>Clic · ¿por qué importa?</div>
+            </div>
+            <div class="fface back">
+              <div class="bghost">04</div>
+              <div class="btitle">Por qué importa</div>
+              <div class="btext">El resultado <b>no se queda en el chat</b>: te llevas el archivo con tu lista priorizada — el mismo Excel con el que tu equipo trabaja todos los días.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="orq"><b>Así trabaja</b><span>Tú solo respondes la entrevista — el equipo hace el resto. <strong>Toca cada tarjeta</strong> para ver por qué importa.</span></div>
+    </div>
+  </section>
+
+  <!-- ══ CONECTOR MCP · APOLLO (sección completa) ══ -->
+  <section data-label="15 Conector MCP · Apollo" id="sdmcp">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="stage">
+      <div>
+        <div class="eyebrow-chip" style="color:#fff;"><span class="dot"></span>Paso 2 · Los pies del agente</div>
+        <div class="title-anta">El conector <span>MCP</span> de Apollo</div>
+      </div>
+      <div class="bridge">
+        <div class="acard">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="3"/><circle cx="12" cy="4" r="2"/><path d="M12 6v2"/><path d="M9 14h.01"/><path d="M15 14h.01"/><path d="M2 13v3"/><path d="M22 13v3"/></svg></div>
+          <div class="nm">TU AGENTE</div>
+          <div class="ds">Ya sabe a quién buscar…<br>pero necesita <b style="color:#fff;">datos reales</b>.</div>
+        </div>
+        <div class="cable">
+          <svg class="wire"><line class="w" x1="0" y1="6" x2="100%" y2="6"/></svg>
+          <div class="plug-sub">sin salir de la conversación</div>
+          <div class="plug"><svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></div>
+          <div class="plug-lbl">Conector MCP · el enchufe</div>
+        </div>
+        <div class="apollo">
+          <div class="tag">Base de datos comercial</div>
+          <div class="nm">APOLLO</div>
+          <div class="ds">El directorio B2B más grande del mundo.</div>
+          <div class="stats">
+            <div class="st"><div class="n">+270M</div><div class="l">contactos con cargo y correo</div></div>
+            <div class="st"><div class="n">+70M</div><div class="l">empresas con datos al día</div></div>
+          </div>
+          <div class="fil"><span>industria</span><span>tamaño</span><span>ciudad</span><span>cargo del decisor</span></div>
+        </div>
+      </div>
+      <div class="qrow">
+        <div class="ql">Le pides</div>
+        <div class="qt">"Restaurantes en Bogotá, de 10 a 50 empleados, con el dueño o gerente de contacto"</div>
+        <div class="qa"><svg viewBox="0 0 24 24"><path d="M4 12h14"/><path d="m12 6 6 6-6 6"/></svg></div>
+        <div class="qc"><span>nombres</span><span>cargos</span><span>correos</span><span>teléfonos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 11 · EJERCICIO SORPRESA · LLAMADAS EN FRÍO ══ -->
+  <section data-label="16 Ejercicio sorpresa · Llamadas en frío" id="sd11">
+    <div class="bg"></div>
+    <div class="stage">
+      <div class="badge-sorpresa">★ Sorpresa · no estaba en el plan</div>
+      <div class="title-anta dark" style="font-size:64px; margin-top:22px;">Antes de escribir… <span style="color:var(--dark-green)">llamamos</span></div>
+      <div class="cc-grid">
+        <div>
+          <div class="body-text dark" style="font-size:30px;">Los correos entran mejor cuando ya hubo una voz del otro lado. Practiquemos la llamada en frío antes de mandar nada.</div>
+          <div class="cc-steps">
+            <div class="cc-step"><div class="cc-n">01</div><div class="cc-tx"><b>Gancho de 10 segundos:</b> quién eres y por qué le sirve.</div></div>
+            <div class="cc-step"><div class="cc-n">02</div><div class="cc-tx"><b>Una pregunta</b> que destape su dolor real.</div></div>
+            <div class="cc-step"><div class="cc-n">03</div><div class="cc-tx"><b>Cierra el siguiente paso:</b> «¿le mando el correo con el detalle?»</div></div>
+          </div>
+        </div>
+        <div class="cc-visual">
+          <div class="cc-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div class="cc-big">Rol en parejas</div>
+          <div class="cc-note">Uno vende, otro es el cliente. 2 minutos. Rotamos.</div>
+        </div>
+      </div>
+    </div>  </section>
+
+  <!-- ══ 12 · DIVISOR · SKILL DE SEGUIMIENTO GMAIL ══ -->
+  <section data-label="17 Divisor · Tu skill de Gmail" id="sd12" class="divider">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="content">
+      <div class="section-label"><span class="pulse"></span>Paso 3 · Ahora la creamos ustedes</div>
+      <h2>Una skill que<br>redacta por <span>Gmail</span></h2>
+      <div class="tagline">mensajes personalizados de seguimiento</div>
+      <div class="kicker">No es otro agente: es una mano más para el que ya tienes — más rápido</div>
+    </div>  </section>
+
+  <!-- ══ 13 · CÓMO LO CONSTRUIMOS (3 fases) ══ -->
+  <section data-label="18 Cómo lo construimos" id="sd13" class="ej3 lightbg">
+    <div class="bg"></div>
+    <div class="stage">
+      <div class="label-tag" style="color:var(--blue);">Construcción en vivo</div>
+      <div class="title-anta dark" style="font-size:62px;">Tu skill de seguimiento, paso a paso</div>
+      <div class="body-text dark" style="font-size:27px; color:rgba(21,23,22,0.6); margin-top:8px;">La armamos juntos y se la equipamos a tu agente. Detalle fino en pantalla.</div>
+      <div class="fases">
+        <div class="fcard"><div class="fbar"></div><div class="fghost">01</div>
+          <div class="fic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></div>
+          <div class="fname">Escribimos la skill</div>
+          <div class="fdesc">Quién eres, qué vendes y tu tono de correo.</div>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+        <div class="fcard"><div class="fbar"></div><div class="fghost">02</div>
+          <div class="fic"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m22 6-10 7L2 6"/></svg></div>
+          <div class="fname">La conectamos a Gmail</div>
+          <div class="fdesc">Para que redacte y deje el correo listo.</div>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></div>
+        <div class="fcard key"><div class="fbar"></div><div class="fghost">03</div>
+          <div class="fic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <div class="fname">Personaliza y hace seguimiento</div>
+          <div class="fdesc">Un correo distinto para cada prospecto, sin plantillas frías.</div>
+        </div>
+      </div>
+      <div class="exstrip"><b>Meta</b><span>que cada quien salga con su agente <strong>equipado</strong>: la skill redactando seguimientos por Gmail.</span></div>
+    </div>  </section>
+
+  <!-- ══ 14 · DIVISOR · MANEJO DE OBJECIONES ══ -->
+  <section data-label="19 Divisor · Objeciones" id="sd14" class="divider">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="content">
+      <div class="section-label"><span class="pulse"></span>Paso 4 · La charla clave</div>
+      <h2>Manejo de <span>objeciones</span></h2>
+      <div class="tagline">una objeción es información, no un no</div>
+    </div>  </section>
+
+  <!-- ══ 15 · LOS 5 TIPOS DE OBJECIÓN ══ -->
+  <section data-label="20 Los 5 tipos de objeción" id="sd15" class="lightbg">
+    <div class="bg"></div>
+    <div class="stage">
+      <div class="label-tag dark">Lo que dicen vs. el freno real</div>
+      <div class="title-anta dark" style="font-size:64px;">Los 5 tipos de <span style="color:var(--dark-green)">objeción</span></div>
+      <div class="obj-grid">
+        <div class="ocard"><div class="otype">Precio</div>
+          <div class="osay">«Está muy caro.»</div>
+          <div class="ofren"><b>Freno real</b><span>No ve el valor frente al costo.</span></div>
+        </div>
+        <div class="ocard"><div class="otype">Tiempo</div>
+          <div class="osay">«Ahora no, después.»</div>
+          <div class="ofren"><b>Freno real</b><span>No es prioridad o teme el cambio.</span></div>
+        </div>
+        <div class="ocard"><div class="otype">Autoridad</div>
+          <div class="osay">«Tengo que consultarlo.»</div>
+          <div class="ofren"><b>Freno real</b><span>No decide, o no quiere decir que sí.</span></div>
+        </div>
+        <div class="ocard"><div class="otype">Necesidad</div>
+          <div class="osay">«No lo necesito.»</div>
+          <div class="ofren"><b>Freno real</b><span>No conectó el problema con su dolor.</span></div>
+        </div>
+        <div class="ocard"><div class="otype">Confianza</div>
+          <div class="osay">«No los conozco.»</div>
+          <div class="ofren"><b>Freno real</b><span>Falta prueba; percibe riesgo.</span></div>
+        </div>
+      </div>
+    </div>  </section>
+
+  <!-- ══ 16 · SIMULADOR DE OBJECIONES (chat) ══ -->
+  <section data-label="21 Simulador de objeciones" id="sd16">
+    <div class="bg"></div>
+    <div class="stage">
+      <div class="eyebrow-chip" style="color:#fff; background:rgba(18,242,128,0.12); border-color:rgba(18,242,128,0.5);"><span class="dot"></span>Roleplay en vivo</div>
+      <div class="title-anta" style="font-size:62px; margin-top:22px;">Ensaya con un <span style="color:var(--green)">cliente difícil</span></div>
+      <div class="mock">
+        <div class="chrome">
+          <span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
+          <span class="url">claude.ai · Simulador de objeciones</span>
+          <span class="badge"><span class="pulse"></span>En vivo</span>
+        </div>
+        <div class="chat">
+          <div class="msg cli"><span class="who">Cliente (Claude)</span>La verdad, lo veo carísimo comparado con lo que ya uso.</div>
+          <div class="msg ven"><span class="who">Vendedor (tú)</span>Entiendo que el precio pese. ¿Puedo preguntarle cuánto le cuesta hoy un error de inventario al mes?</div>
+          <div class="msg cli"><span class="who">Cliente (Claude)</span>Uf… fácil unos dos o tres pedidos mal despachados.</div>
+          <div class="msg ven"><span class="who">Vendedor (tú)</span>Eso es justo lo que esto elimina. ¿Le muestro en 15 min cómo se paga solo?</div>
+        </div>
+        <div class="prompt-row"><span class="cap">Prompt maestro:</span> «Haz de gerente de compras escéptico. Ponme objeciones reales de precio y confianza. No cedas fácil.»</div>
+      </div>
+    </div>  </section>
+
+  <!-- ══ 17 · CIERRE + HABILIDADES BLANDAS ══ -->
+  <section data-label="22 Cierre" id="sd17">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="content">
+      <div class="closer">Con la IA haces más… y con <b>habilidades blandas</b> cierras mejor</div>
+      <div class="contact-card">
+        <div class="contact-title">COLMEN IA</div>
+        <div class="contact-name">Los comerciales más competitivos del mercado</div>
+        <div class="contact-row">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m22 6-10 7L2 6"/></svg>
+            grincon.colmenia@gmail.com
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+            COLMEN IA
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+</body></html>
